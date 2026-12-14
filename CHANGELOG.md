@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `/skill:async-agents` is now itself a delegation trigger, including "if needed": delegate when that speeds the work up (independent seams, long read or review passes, slow validation), otherwise work inline and say why.
+
 ## 0.1.0 (19-Nov-2026)
 
 First release.

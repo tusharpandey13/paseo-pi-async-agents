@@ -1,6 +1,6 @@
 ---
 name: async-agents
-description: Launch async subagents (pi-subagents) or, on explicit escalation, Paseo agents. Use when the user says subagent, sub-agent, delegate, parallelize, in parallel, fan out, async/background agent, spin up/have/get another agent, or runs /sonnet /haiku /opus. Resolves model verb, agent, shape, and the awt/pcg briefing.
+description: Launch async subagents (pi-subagents) or, on explicit escalation, Paseo agents. Use when the user says subagent, sub-agent, delegate, parallelize, in parallel, fan out, async/background agent, spin up/have/get another agent, or runs /sonnet /haiku /opus or /skill:async-agents (even "if needed": delegate whenever it speeds the work up). Resolves model verb, agent, shape, and the awt/pcg briefing.
 ---
 
 # async-agents
@@ -15,6 +15,13 @@ Delegate only if the user asked for it **in the current request**. Case-insensit
 `subagent`, `sub-agent`, `delegate`, `parallelize`, `in parallel`, `fan out`, `async agent`, `background agent`, `spin up an agent`, `have an agent`, `get another agent`, and the slash prompts `/sonnet`, `/haiku`, `/opus`.
 
 Not triggers: a model name alone ("what is Sonnet's context window?"), task size or complexity, or the existence of a specialist agent. Without a trigger, do the work yourself.
+
+**Invoking this skill is itself a trigger.** `/skill:async-agents`, with or without a qualifier ("if needed", "if it helps", "if can be used"), is standing authorization for the current request. "If needed" is not a reason to skip delegation: it means *you decide*, and the test is speed. Delegate when it finishes the request sooner or keeps the main context small:
+- two or more independent seams (files, areas, questions, repos) that can run in parallel;
+- a long read, search, research, recon or review pass whose result you only need summarized;
+- a slow validation (full test run, build, lint across packages) that can run while you continue.
+
+Do it inline when the work is a single short step, the seams depend on each other, the briefing would take longer than the work, or one writer already owns the cwd. When you choose inline after the skill was invoked, say so in one line with the reason. A qualifier never lowers the step 5 brief or the step 4 shape rules.
 
 ## 2. Model per child
 
