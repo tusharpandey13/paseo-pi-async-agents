@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `/skill:async-agents` is now itself a delegation trigger, including "if needed": delegate when that speeds the work up (independent seams, long read or review passes, slow validation), otherwise work inline and say why.
+- `/async-agents` prompt: Paseo lists the skill only as `skill:async-agents`, so a plain `/async-agents` was "command not found". The new prompt template loads the skill and counts as authorization to delegate.
 
 ## 0.1.0 (19-Nov-2026)
 
